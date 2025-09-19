@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>way we wear - Sustainable Fashion</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beige: '#F5F1E9',
+                        orange: '#D36C30',
+                        charcoal: '#4A4A4A',
+                        'soft-grey': '#A9A9A9',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Basic Styles -->
+    <style>
+        body {
+            background-color: #F5F1E9;
+            color: #4A4A4A;
+            font-family: 'inter', sans-serif;
+        }
+
+        .active-nav {
+            color: #D36C30;
+            font-weight: 600;
+        }
+
+        /* Hide scrollbar for carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-beige/80 backdrop-blur-md sticky top-0 z-50 border-b border-soft-grey/20">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" data-section="landing"
+                class="text-2xl font-poppins font-bold text-charcoal tracking-tighter nav-link">
+                way we wear
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <!-- <a href="#" data-section="shop" class="text-charcoal hover:text-orange transition-colors duration-300 nav-link">Mix</a> -->
+                <span tabindex="-1" class="text-gray-400 cursor-not-allowed opacity-50">Mix&Match</span>
+                <span tabindex="-1" class="text-gray-400 cursor-not-allowed opacity-50">Second
+                    Hand</span>
+                <span tabindex="-1" class="text-gray-400 cursor-not-allowed opacity-50">New Brand</span>
+                <a href="#" data-section="journal"
+                    class="text-charcoal hover:text-orange transition-colors duration-300 nav-link">Way We Wear</a>
+                <a href="#" data-section="subscription"
+                    class="text-charcoal hover:text-orange transition-colors duration-300 nav-link">Subscription</a>
+                <a href="#" data-section="about" class="text-charcoal hover:text-orange transition-colors duration-300 nav-link">About
+                    Us</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="login-btn"
+                    class="px-5 py-2 text-charcoal border border-soft-grey rounded-full hover:bg-charcoal hover:text-beige transition-all duration-300">Log
+                    In</button>
+                <button id="signup-btn"
+                    class="px-5 py-2 bg-orange text-white rounded-full hover:opacity-90 transition-opacity duration-300">Sign
+                    Up</button>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button">
+                    <i data-feather="menu" class="h-6 w-6 text-charcoal"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#" data-section="shop" class="block py-2 nav-link">Mix</a>
+            <a href="#" data-section="shop" class="block py-2 nav-link">Match</a>
+            <a href="#" data-section="journal" class="block py-2 nav-link">Journal</a>
+            <a href="#" data-section="subscription" class="block py-2 nav-link">Pricing</a>
+            <a href="#" data-section="about" class="block py-2 nav-link">About Us</a>
+            <div class="mt-4 flex flex-col space-y-2">
+                <button id="login-btn-mobile"
+                    class="w-full px-5 py-2 text-charcoal border border-soft-grey rounded-full hover:bg-charcoal hover:text-beige transition-all duration-300">Log
+                    In</button>
+                <button id="signup-btn-mobile"
+                    class="w-full px-5 py-2 bg-orange text-white rounded-full hover:opacity-90 transition-opacity duration-300">Sign
+                    Up</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- =================================================================
+        LANDING PAGE SECTION
+        ================================================================== -->
+        <section id="landing" class="app-section">
+            <!-- Hero Section -->
+            <div class="rounded-3xl bg-orange-200 overflow-hidden relative py-24 md:py-40">
+                <div class="relative z-10 px-4 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+                        <!-- Text Content -->
+                        <div class="text-center lg:text-left">
+                            <h1 class="text-4xl md:text-6xl font-poppins font-bold text-charcoal">Wear the Story. Change
+                                the
+                                Future.</h1>
+                            <p class="mt-4 text-lg md:text-xl text-charcoal/80 max-w-2xl mx-auto lg:mx-0">A curated
+                                community
+                                for discovering and trading unique second-hand fashion.</p>
+                            <button
+                                class="mt-8 px-8 py-3 bg-orange text-white font-semibold rounded-full hover:opacity-90 transition-opacity duration-300 transform hover:scale-105">
+                                Explore Collections
+                            </button>
+                        </div>
+                        <!-- Image -->
+                        <div class="flex justify-center lg:justify-end">
+                            <img src="public/images/re_wear_festival.png" alt="Home"
+                                class="w-full max-w-md lg:max-w-lg rounded-2xl shadow-lg object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="py-20 text-center">
+                <h2 class="text-3xl font-poppins font-bold text-charcoal">How It Works</h2>
+                <div class="mt-12 grid md:grid-cols-3 gap-12">
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="camera" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">1. LIST</h3>
+                        <p class="mt-2 text-charcoal/80">Snap a photo and describe your item. We make it easy.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="repeat" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">2. TRADE</h3>
+                        <p class="mt-2 text-charcoal/80">Swap your pieces with others or sell for cash.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="search" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">3. DISCOVER</h3>
+                        <p class="mt-2 text-charcoal/80">Find new-to-you gems and redefine your style.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Mix & Match Section -->
+            <div class="py-20 text-center">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-charcoal">Get your daily dose of outfit
+                    inspiration</h2>
+                <p class="mt-4 text-lg text-charcoal/80 max-w-4xl mx-auto">Style Formula, Style any item, Wardrobe
+                    outfits, for
+                    various occasions</p>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Everyday Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 rotate-2">
+                        <img src="public/images/c1.jpg" alt="Everyday Outfit"
+                            class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">
+                                🌿 Everyday Outfit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Weekend Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 -rotate-1">
+                        <img src="public/images/c2.jpg" alt="Weekend Outfit"
+                            class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-pink-100 text-pink-800 text-sm font-medium px-4 py-2 rounded-full">
+                                🌸 Weekend Outfit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Work Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 rotate-1">
+                        <img src="public/images/c3.jpg" alt="Work Outfit" class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-amber-100 text-amber-800 text-sm font-medium px-4 py-2 rounded-full">
+                                💼 Work Outfit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Second Row -->
+                    <!-- Casual Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 -rotate-2">
+                        <img src="public/images/c4.jpg" alt="Casual Outfit"
+                            class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">
+                                👕 Casual Outfit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Party Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 rotate-1">
+                        <img src="public/images/c5.jpg" alt="Party Outfit" class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-purple-100 text-purple-800 text-sm font-medium px-4 py-2 rounded-full">
+                                🎉 Party Outfit
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Date Night Outfit Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition-transform duration-300 -rotate-1">
+                        <img src="public/images/c6.jpg" alt="Date Night Outfit"
+                            class="w-full h-80 object-cover rounded-2xl">
+                        <div class="mt-4">
+                            <span
+                                class="inline-block bg-red-100 text-red-800 text-sm font-medium px-4 py-2 rounded-full">
+                                💕 Date Night Outfit
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Join Now Button -->
+                <div class="mt-12">
+                    <button
+                        class="px-12 py-4 bg-red-500 text-white font-semibold text-lg rounded-full hover:bg-red-600 transition-colors duration-300 transform hover:scale-105 shadow-lg">
+                        Start Mix & Match →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Items Section -->
+            <div>
+                <h2 class="text-3xl font-poppins font-bold text-charcoal text-center">Newest Finds</h2>
+                <div class="mt-12 flex overflow-x-auto space-x-6 pb-6 no-scrollbar">
+                    <!-- Product Card Example -->
+                    <div
+                        class="flex-shrink-0 w-72 bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                        <img src="https://placehold.co/400x400/D36C30/FFFFFF?text=Jacket" alt="Vintage Denim Jacket"
+                            class="w-full h-64 object-cover">
+                        <div class="p-4">
+                            <h4 class="font-poppins text-lg text-charcoal truncate">Vintage Denim Jacket</h4>
+                            <p class="text-soft-grey">Size M</p>
+                            <div class="mt-2 flex justify-between items-center">
+                                <span class="font-bold text-lg text-orange">$75.00</span>
+                                <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                        data-feather="heart" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repeat for other products -->
+                    <div
+                        class="flex-shrink-0 w-72 bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                        <img src="https://placehold.co/400x400/4A4A4A/FFFFFF?text=Dress" alt="Floral Maxi Dress"
+                            class="w-full h-64 object-cover">
+                        <div class="p-4">
+                            <h4 class="font-poppins text-lg text-charcoal truncate">Floral Maxi Dress</h4>
+                            <p class="text-soft-grey">Size S</p>
+                            <div class="mt-2 flex justify-between items-center">
+                                <span class="font-bold text-lg text-orange">Available for Trade</span>
+                                <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                        data-feather="heart" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex-shrink-0 w-72 bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                        <img src="https://placehold.co/400x400/A9A9A9/FFFFFF?text=Boots" alt="Leather Ankle Boots"
+                            class="w-full h-64 object-cover">
+                        <div class="p-4">
+                            <h4 class="font-poppins text-lg text-charcoal truncate">Leather Ankle Boots</h4>
+                            <p class="text-soft-grey">Size 8</p>
+                            <div class="mt-2 flex justify-between items-center">
+                                <span class="font-bold text-lg text-orange">$120.00</span>
+                                <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                        data-feather="heart" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex-shrink-0 w-72 bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                        <img src="https://placehold.co/400x400/F5F1E9/4A4A4A?text=Bag" alt="Vintage Leather Bag"
+                            class="w-full h-64 object-cover">
+                        <div class="p-4">
+                            <h4 class="font-poppins text-lg text-charcoal truncate">Vintage Leather Bag</h4>
+                            <p class="text-soft-grey">One Size</p>
+                            <div class="mt-2 flex justify-between items-center">
+                                <span class="font-bold text-lg text-orange">$90.00</span>
+                                <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                        data-feather="heart" class="w-6 h-6"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Statement Section -->
+            <div class="py-24 my-16 bg-white/50 rounded-3xl">
+                <p
+                    class="text-3xl md:text-4xl font-poppins text-center text-charcoal max-w-4xl mx-auto leading-relaxed">
+                    "Fashion is circular. Join us in closing the loop."</p>
+            </div>
+
+            <!-- Journal Spotlight -->
+            <div class="py-16">
+                <h2 class="text-3xl font-poppins font-bold text-charcoal text-center">From the Journal</h2>
+                <div class="mt-12 grid md:grid-cols-3 gap-8">
+                    <div
+                        class="bg-white/70 rounded-2xl shadow-md overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/400x250/A9A9A9/FFFFFF?text=Journal"
+                            class="w-full h-48 object-cover" alt="Sustainable fashion article">
+                        <div class="p-6">
+                            <h3 class="font-poppins text-xl text-charcoal">5 Ways to Build a Sustainable Wardrobe</h3>
+                            <p class="mt-2 text-soft-grey">by Jane Doe</p>
+                            <a href="#" class="mt-4 inline-block text-orange font-semibold group-hover:underline">Read
+                                More &rarr;</a>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white/70 rounded-2xl shadow-md overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/400x250/D36C30/FFFFFF?text=Journal"
+                            class="w-full h-48 object-cover" alt="Thrifting guide">
+                        <div class="p-6">
+                            <h3 class="font-poppins text-xl text-charcoal">The Ultimate Guide to Thrifting Gems</h3>
+                            <p class="mt-2 text-soft-grey">by John Smith</p>
+                            <a href="#" class="mt-4 inline-block text-orange font-semibold group-hover:underline">Read
+                                More &rarr;</a>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white/70 rounded-2xl shadow-md overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/400x250/4A4A4A/FFFFFF?text=Journal"
+                            class="w-full h-48 object-cover" alt="Mending clothes article">
+                        <div class="p-6">
+                            <h3 class="font-poppins text-xl text-charcoal">Why Mending Your Clothes is a Radical Act
+                            </h3>
+                            <p class="mt-2 text-soft-grey">by Emily Rose</p>
+                            <a href="#" class="mt-4 inline-block text-orange font-semibold group-hover:underline">Read
+                                More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =================================================================
+        AUTHENTICATION MODAL
+        ================================================================== -->
+        <div id="auth-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+            <div id="auth-card" class="bg-beige w-full max-w-md rounded-2xl p-8 shadow-2xl relative">
+                <button id="close-auth-modal" class="absolute top-4 right-4 text-soft-grey hover:text-charcoal">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+
+                <div id="login-view">
+                    <h2 class="font-poppins text-2xl text-center">Welcome back!</h2>
+                    <form class="mt-6 space-y-4">
+                        <div>
+                            <label for="login-email" class="text-sm font-medium text-charcoal">Email</label>
+                            <input type="email" id="login-email"
+                                class="mt-1 w-full p-3 bg-white/80 border border-soft-grey/30 rounded-lg focus:ring-2 focus:ring-orange focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label for="login-password" class="text-sm font-medium text-charcoal">Password</label>
+                            <input type="password" id="login-password"
+                                class="mt-1 w-full p-3 bg-white/80 border border-soft-grey/30 rounded-lg focus:ring-2 focus:ring-orange focus:outline-none transition">
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 bg-orange text-white font-semibold rounded-full hover:opacity-90 transition-opacity">Log
+                            In</button>
+                    </form>
+                    <p class="text-center text-sm text-soft-grey mt-4">Don't have an account? <a href="#"
+                            id="show-signup" class="font-semibold text-orange hover:underline">Sign Up</a></p>
+                </div>
+
+                <div id="signup-view" class="hidden">
+                    <h2 class="font-poppins text-2xl text-center">Join the movement.</h2>
+                    <form class="mt-6 space-y-4">
+                        <div>
+                            <label for="signup-name" class="text-sm font-medium text-charcoal">Name</label>
+                            <input type="text" id="signup-name"
+                                class="mt-1 w-full p-3 bg-white/80 border border-soft-grey/30 rounded-lg focus:ring-2 focus:ring-orange focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label for="signup-email" class="text-sm font-medium text-charcoal">Email</label>
+                            <input type="email" id="signup-email"
+                                class="mt-1 w-full p-3 bg-white/80 border border-soft-grey/30 rounded-lg focus:ring-2 focus:ring-orange focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label for="signup-password" class="text-sm font-medium text-charcoal">Password</label>
+                            <input type="password" id="signup-password"
+                                class="mt-1 w-full p-3 bg-white/80 border border-soft-grey/30 rounded-lg focus:ring-2 focus:ring-orange focus:outline-none transition">
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 bg-orange text-white font-semibold rounded-full hover:opacity-90 transition-opacity">Create
+                            Account</button>
+                    </form>
+                    <p class="text-center text-sm text-soft-grey mt-4">Already have an account? <a href="#"
+                            id="show-login" class="font-semibold text-orange hover:underline">Log In</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+        SUBSCRIPTION/PRICING SECTION
+        ================================================================== -->
+        <section id="subscription" class="hidden app-section text-center">
+            <h1 class="text-4xl md:text-5xl font-poppins font-bold text-charcoal">Find Your Perfect Fit</h1>
+            <p class="mt-4 text-lg text-charcoal/80 max-w-2xl mx-auto">Choose a plan that works for you. Cancel anytime.
+            </p>
+            <div class="mt-16 grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-white/70 rounded-2xl p-8 shadow-md border border-gray-200 text-left">
+                    <h2 class="text-2xl font-poppins font-bold text-orange">Free</h2>
+                    <p class="mt-2 text-soft-grey">For casual traders and buyers.</p>
+                    <p class="mt-6 text-4xl font-poppins font-bold text-charcoal">$0 <span
+                            class="text-lg font-medium text-soft-grey">/ month</span></p>
+                    <ul class="mt-8 space-y-3">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-orange mr-3"></i>5
+                            active listings</li>
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Standard support</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-orange mr-3"></i>15%
+                            transaction fee</li>
+                    </ul>
+                    <button
+                        class="mt-10 w-full py-3 border border-orange text-orange font-semibold rounded-full hover:bg-orange hover:text-white transition-colors duration-300">Get
+                        Started</button>
+                </div>
+                <!-- Pro Plan -->
+                <div
+                    class="bg-white/90 rounded-2xl p-8 shadow-lg border-2 border-orange text-left relative overflow-hidden">
+                    <span
+                        class="absolute top-0 right-0 bg-orange text-white text-xs font-bold px-4 py-1 rounded-bl-lg">Most
+                        Popular</span>
+                    <h2 class="text-2xl font-poppins font-bold text-orange">Pro</h2>
+                    <p class="mt-2 text-soft-grey">For avid sellers & fashion lovers.</p>
+                    <p class="mt-6 text-4xl font-poppins font-bold text-charcoal">$12 <span
+                            class="text-lg font-medium text-soft-grey">/ month</span></p>
+                    <ul class="mt-8 space-y-3">
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-orange mr-3"></i>50
+                            active listings</li>
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Priority support</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-orange mr-3"></i>8%
+                            transaction fee</li>
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Profile verification badge</li>
+                    </ul>
+                    <button
+                        class="mt-10 w-full py-3 bg-orange text-white font-semibold rounded-full hover:opacity-90 transition-opacity">Choose
+                        Pro</button>
+                </div>
+                <!-- Teams Plan -->
+                <div class="bg-white/70 rounded-2xl p-8 shadow-md border border-gray-200 text-left">
+                    <h2 class="text-2xl font-poppins font-bold text-orange">Teams</h2>
+                    <p class="mt-2 text-soft-grey">For boutiques and power-sellers.</p>
+                    <p class="mt-6 text-4xl font-poppins font-bold text-charcoal">$45 <span
+                            class="text-lg font-medium text-soft-grey">/ month</span></p>
+                    <ul class="mt-8 space-y-3">
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Unlimited listings</li>
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Dedicated support</li>
+                        <li class="flex items-center"><i data-feather="check" class="w-5 h-5 text-orange mr-3"></i>5%
+                            transaction fee</li>
+                        <li class="flex items-center"><i data-feather="check"
+                                class="w-5 h-5 text-orange mr-3"></i>Analytics dashboard</li>
+                    </ul>
+                    <button
+                        class="mt-10 w-full py-3 border border-orange text-orange font-semibold rounded-full hover:bg-orange hover:text-white transition-colors duration-300">Contact
+                        Us</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+        FASHION ARTICLE SECTION
+        ================================================================== -->
+        <section id="journal" class="hidden app-section max-w-4xl mx-auto">
+            <img src="https://placehold.co/1200x500/A9A9A9/FFFFFF?text=Sustainable+Wardrobe"
+                class="w-full rounded-2xl object-cover h-64 md:h-96" alt="Hero image for article">
+            <h1 class="mt-8 text-4xl md:text-5xl font-poppins font-bold text-charcoal">5 Ways to Build a Sustainable
+                Wardrobe</h1>
+            <div class="mt-4 flex items-center space-x-4 text-soft-grey">
+                <img src="https://placehold.co/40x40/D36C30/FFFFFF?text=JD" class="w-10 h-10 rounded-full"
+                    alt="Author Jane Doe">
+                <span>By Jane Doe</span>
+                <span>|</span>
+                <span>Sep 19, 2025</span>
+                <span>|</span>
+                <span>5 min read</span>
+            </div>
+            <div class="mt-8 prose prose-lg max-w-none text-charcoal/90 leading-relaxed">
+                <p>Building a sustainable wardrobe is a journey, not a destination. It's about making conscious choices
+                    that align with your values and personal style. It doesn't mean you have to give up on trends or
+                    stop loving fashion. In fact, it's quite the opposite! It's about finding more joy and meaning in
+                    the clothes you wear. Here are five practical ways to get started.</p>
+                <h2 class="font-poppins text-charcoal">1. Buy Second-Hand First</h2>
+                <p>This is the cornerstone of sustainable fashion. Before buying new, always check thrift stores,
+                    consignment shops, and online marketplaces like ours. You'll be amazed at the quality and uniqueness
+                    of pre-loved items. It's a treasure hunt where you save money, reduce waste, and find pieces with a
+                    story.</p>
+
+                <blockquote class="border-l-4 border-orange pl-6 py-2 my-8 text-xl font-medium text-charcoal">
+                    "The most sustainable garment is the one already in your wardrobe."
+                </blockquote>
+
+                <h2 class="font-poppins text-charcoal">2. Learn Basic Mending Skills</h2>
+                <p>A missing button or a small tear shouldn't be a death sentence for a garment. Learning to sew a
+                    button, patch a hole, or fix a hem is an empowering skill. It extends the life of your clothes,
+                    saves you money, and gives you a deeper connection to the things you own.</p>
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+                    aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+                    cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                    culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+            <div class="mt-12 pt-8 border-t border-soft-grey/30">
+                <h3 class="font-poppins text-2xl mb-4">Related Articles</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white/70 rounded-xl shadow-sm overflow-hidden group">
+                        <div class="p-6">
+                            <h3 class="font-poppins text-lg text-charcoal">The Ultimate Guide to Thrifting Gems</h3>
+                            <p class="mt-1 text-sm text-soft-grey">by John Smith</p>
+                            <a href="#"
+                                class="mt-3 inline-block text-orange font-semibold group-hover:underline text-sm">Read
+                                More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="bg-white/70 rounded-xl shadow-sm overflow-hidden group">
+                        <div class="p-6">
+                            <h3 class="font-poppins text-lg text-charcoal">Why Mending Your Clothes is a Radical Act
+                            </h3>
+                            <p class="mt-1 text-sm text-soft-grey">by Emily Rose</p>
+                            <a href="#"
+                                class="mt-3 inline-block text-orange font-semibold group-hover:underline text-sm">Read
+                                More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+        TRADING/SHOP SECTION
+        ================================================================== -->
+        <section id="shop" class="hidden app-section">
+            <h1 class="text-4xl font-poppins font-bold text-charcoal">Shop & Trade</h1>
+            <div class="mt-4 relative max-w-lg">
+                <input type="text" placeholder="Search for 'vintage denim'..."
+                    class="w-full py-3 pl-12 pr-4 bg-white/80 border border-soft-grey/30 rounded-full focus:ring-2 focus:ring-orange focus:outline-none transition">
+                <i data-feather="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-soft-grey"></i>
+            </div>
+
+            <div class="mt-10 lg:grid lg:grid-cols-4 lg:gap-8">
+                <!-- Filters -->
+                <aside class="hidden lg:block">
+                    <h2 class="font-poppins text-xl font-bold">Filters</h2>
+                    <form class="mt-4 space-y-6">
+                        <div>
+                            <h3 class="font-semibold">Category</h3>
+                            <div class="mt-2 space-y-1">
+                                <label class="flex items-center"><input type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange"> <span
+                                        class="ml-2">Tops</span></label>
+                                <label class="flex items-center"><input type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange"> <span
+                                        class="ml-2">Dresses</span></label>
+                                <label class="flex items-center"><input type="checkbox"
+                                        class="h-4 w-4 rounded border-gray-300 text-orange focus:ring-orange"> <span
+                                        class="ml-2">Outerwear</span></label>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Size</h3>
+                            <div class="mt-2 grid grid-cols-4 gap-2">
+                                <button type="button"
+                                    class="border rounded-md py-1 text-sm hover:border-orange focus:border-orange">XS</button>
+                                <button type="button"
+                                    class="border rounded-md py-1 text-sm hover:border-orange focus:border-orange">S</button>
+                                <button type="button"
+                                    class="border rounded-md py-1 text-sm hover:border-orange focus:border-orange">M</button>
+                                <button type="button"
+                                    class="border rounded-md py-1 text-sm hover:border-orange focus:border-orange">L</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold">Price Range</h3>
+                            <input type="range" min="0" max="500"
+                                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange mt-2">
+                        </div>
+                        <button type="submit"
+                            class="w-full py-2 bg-charcoal text-white font-semibold rounded-full hover:opacity-90">Apply
+                            Filters</button>
+                    </form>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="lg:col-span-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Repeat Product Card -->
+                        <div
+                            class="bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                            <img src="https://placehold.co/400x400/D36C30/FFFFFF?text=Jacket" alt="Vintage Denim Jacket"
+                                class="w-full h-64 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-poppins text-lg text-charcoal truncate">Vintage Denim Jacket</h4>
+                                <p class="text-soft-grey">Size M</p>
+                                <div class="mt-2 flex justify-between items-center">
+                                    <span class="font-bold text-lg text-orange">$75.00</span>
+                                    <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                            data-feather="heart" class="w-6 h-6"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                            <img src="https://placehold.co/400x400/4A4A4A/FFFFFF?text=Dress" alt="Floral Maxi Dress"
+                                class="w-full h-64 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-poppins text-lg text-charcoal truncate">Floral Maxi Dress</h4>
+                                <p class="text-soft-grey">Size S</p>
+                                <div class="mt-2 flex justify-between items-center">
+                                    <span class="font-bold text-lg text-orange">Available for Trade</span>
+                                    <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                            data-feather="heart" class="w-6 h-6"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                            <img src="https://placehold.co/400x400/A9A9A9/FFFFFF?text=Boots" alt="Leather Ankle Boots"
+                                class="w-full h-64 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-poppins text-lg text-charcoal truncate">Leather Ankle Boots</h4>
+                                <p class="text-soft-grey">Size 8</p>
+                                <div class="mt-2 flex justify-between items-center">
+                                    <span class="font-bold text-lg text-orange">$120.00</span>
+                                    <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                            data-feather="heart" class="w-6 h-6"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/70 rounded-2xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 group">
+                            <img src="https://placehold.co/400x400/F5F1E9/4A4A4A?text=Bag" alt="Vintage Leather Bag"
+                                class="w-full h-64 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-poppins text-lg text-charcoal truncate">Vintage Leather Bag</h4>
+                                <p class="text-soft-grey">One Size</p>
+                                <div class="mt-2 flex justify-between items-center">
+                                    <span class="font-bold text-lg text-orange">$90.00</span>
+                                    <button class="text-soft-grey hover:text-orange transition-colors"><i
+                                            data-feather="heart" class="w-6 h-6"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Add more cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+        ABOUT US SECTION
+        ================================================================== -->
+        <section id="about" class="hidden app-section">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-poppins font-bold text-charcoal">Our Story: More Than Just Clothes
+                </h1>
+                <img src="https://placehold.co/1000x500/D36C30/FFFFFF?text=Our+Team"
+                    class="w-full max-w-5xl mx-auto mt-8 rounded-2xl object-cover" alt="The way we wear team">
+            </div>
+
+            <div class="max-w-3xl mx-auto mt-12 text-lg leading-relaxed text-charcoal/90 text-center">
+                <p>way we where was born from a simple idea: that fashion shouldn't cost the Earth. We were tired of the
+                    fast fashion cycle and passionate about the stories that pre-loved clothes carry with them. We
+                    believe in style that's conscious, individual, and accessible.</p>
+                <p class="mt-4">Our mission is to create a trusted community where you can not only discover unique
+                    pieces but also give your own items a second life. It's about connecting people, celebrating quality
+                    craftsmanship, and making sustainability the most stylish choice you can make.</p>
+            </div>
+
+            <div class="mt-20">
+                <h2 class="text-3xl font-poppins font-bold text-charcoal text-center">Our Values</h2>
+                <div class="mt-12 grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="leaf" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">Consciousness</h3>
+                        <p class="mt-2 text-charcoal/80">We believe in mindful consumption and a healthier planet.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="users" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">Community</h3>
+                        <p class="mt-2 text-charcoal/80">We're a space for connection, sharing, and style inspiration.
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="bg-white/60 rounded-full p-6 shadow-sm">
+                            <i data-feather="award" class="w-10 h-10 text-orange"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-poppins font-bold">Curation</h3>
+                        <p class="mt-2 text-charcoal/80">We celebrate quality and timeless pieces with stories to tell.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/50 mt-16 border-t border-soft-grey/20">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-poppins font-bold text-charcoal">way we wear</h3>
+                    <p class="mt-2 text-sm text-soft-grey">Sustainable style, shared stories.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-charcoal">Explore</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-soft-grey hover:text-orange">Mix</a></li>
+                        <li><a href="#" class="text-soft-grey hover:text-orange">Match</a></li>
+                        <li><a href="#" class="text-soft-grey hover:text-orange">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-charcoal">Support</h4>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-soft-grey hover:text-orange">FAQ</a></li>
+                        <li><a href="#" class="text-soft-grey hover:text-orange">Contact</a></li>
+                        <li><a href="#" class="text-soft-grey hover:text-orange">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-charcoal">Stay Connected</h4>
+                    <p class="mt-2 text-sm text-soft-grey">Join our newsletter for updates and tips.</p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email"
+                            class="w-full p-2 text-sm bg-beige border border-soft-grey/30 rounded-l-lg focus:ring-1 focus:ring-orange focus:outline-none">
+                        <button class="bg-orange text-white px-4 rounded-r-lg hover:opacity-90">&rarr;</button>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-12 pt-8 border-t border-soft-grey/20 flex justify-between items-center text-sm text-soft-grey">
+                <p>&copy; 2025 way we wear. All Rights Reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-orange"><i data-feather="instagram"></i></a>
+                    <a href="#" class="hover:text-orange"><i data-feather="facebook"></i></a>
+                    <a href="#" class="hover:text-orange"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.app-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Authentication Modal Elements
+            const authModal = document.getElementById('auth-modal');
+            const authCard = document.getElementById('auth-card');
+            const closeAuthModalBtn = document.getElementById('close-auth-modal');
+            const loginBtn = document.getElementById('login-btn');
+            const signupBtn = document.getElementById('signup-btn');
+            const loginBtnMobile = document.getElementById('login-btn-mobile');
+            const signupBtnMobile = document.getElementById('signup-btn-mobile');
+            const loginView = document.getElementById('login-view');
+            const signupView = document.getElementById('signup-view');
+            const showSignupLink = document.getElementById('show-signup');
+            const showLoginLink = document.getElementById('show-login');
+
+            // --- Single Page Application Logic ---
+            function showSection(sectionId) {
+                sections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.dataset.section === sectionId || (sectionId === 'landing' && link.classList.contains('text-2xl'))) {
+                        link.classList.add('active-nav');
+                    } else {
+                        link.classList.remove('active-nav');
+                    }
+                });
+
+                // Close mobile menu on navigation
+                mobileMenu.classList.add('hidden');
+                window.scrollTo(0, 0); // Scroll to top
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = e.currentTarget.dataset.section;
+                    if (sectionId) {
+                        showSection(sectionId);
+                    }
+                });
+            });
+
+            // Show landing page by default
+            showSection('landing');
+
+            // --- Mobile Menu Logic ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Authentication Modal Logic ---
+            function openModal(view) { // view can be 'login' or 'signup'
+                authModal.classList.remove('hidden');
+                if (view === 'signup') {
+                    loginView.classList.add('hidden');
+                    signupView.classList.remove('hidden');
+                } else {
+                    loginView.classList.remove('hidden');
+                    signupView.classList.add('hidden');
+                }
+            }
+
+            function closeModal() {
+                authModal.classList.add('hidden');
+            }
+
+            loginBtn.addEventListener('click', () => openModal('login'));
+            signupBtn.addEventListener('click', () => openModal('signup'));
+            loginBtnMobile.addEventListener('click', () => openModal('login'));
+            signupBtnMobile.addEventListener('click', () => openModal('signup'));
+
+            closeAuthModalBtn.addEventListener('click', closeModal);
+
+            // Close modal if clicking outside the card
+            authModal.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    closeModal();
+                }
+            });
+
+            // Switch between login and signup views
+            showSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginView.classList.add('hidden');
+                signupView.classList.remove('hidden');
+            });
+
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                signupView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+            });
+        });
+
+    </script>
+</body>
+
+</html>
